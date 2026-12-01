@@ -535,11 +535,12 @@ class RobotController(Node):
 
         try:
             # Create a simple success melody (ascending notes)
+            # Duration uses sec (int) and nanosec (uint32) for precision
             notes = [
-                AudioNote(frequency=523, max_runtime=Duration(sec=0.2)),  # C5
-                AudioNote(frequency=659, max_runtime=Duration(sec=0.2)),  # E5
-                AudioNote(frequency=784, max_runtime=Duration(sec=0.2)),  # G5
-                AudioNote(frequency=1047, max_runtime=Duration(sec=0.4)),  # C6
+                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=200_000_000)),  # C5 (0.2s)
+                AudioNote(frequency=659, max_runtime=Duration(sec=0, nanosec=200_000_000)),  # E5 (0.2s)
+                AudioNote(frequency=784, max_runtime=Duration(sec=0, nanosec=200_000_000)),  # G5 (0.2s)
+                AudioNote(frequency=1047, max_runtime=Duration(sec=0, nanosec=400_000_000)),  # C6 (0.4s)
             ]
 
             note_vector = AudioNoteVector(notes=notes)
