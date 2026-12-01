@@ -536,21 +536,20 @@ class RobotController(Node):
 
         try:
             if self.victory_melody == "ff":
-                # Final Fantasy victory fanfare - first 10 notes (ascending scale then descend)
-                # G4, A4, B4, C5, D5, E5, F#5, G5, F#5, E5
+                # Custom melody: C, C, C, C, Ab, Bb, C, Bb, C
+                # 4th C, Ab, and Bb are quarter notes; last 3 are dotted eighth, eighth, quarter
                 notes = [
-                    AudioNote(frequency=392, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # G4
-                    AudioNote(frequency=440, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # A4
-                    AudioNote(frequency=494, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # B4
-                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C5
-                    AudioNote(frequency=587, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # D5
-                    AudioNote(frequency=659, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # E5
-                    AudioNote(frequency=740, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # F#5
-                    AudioNote(frequency=784, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # G5 (longer)
-                    AudioNote(frequency=740, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # F#5
-                    AudioNote(frequency=659, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # E5 (longer)
+                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C (eighth)
+                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C (eighth)
+                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C (eighth)
+                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # C (quarter)
+                    AudioNote(frequency=415, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # Ab (quarter)
+                    AudioNote(frequency=466, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # Bb (quarter)
+                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=225_000_000)),  # C (dotted eighth)
+                    AudioNote(frequency=466, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # Bb (eighth)
+                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # C (quarter)
                 ]
-                print("Goal reached! Playing Final Fantasy victory fanfare on robot.")
+                print("Goal reached! Playing custom victory melody on robot.")
             else:
                 # Default melody: simple ascending notes (C5, E5, G5, C6)
                 notes = [
