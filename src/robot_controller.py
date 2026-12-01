@@ -546,7 +546,7 @@ class RobotController(Node):
                 AudioNote(frequency=466, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # Bb (quarter)
                 AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=225_000_000)),  # C (dotted eighth)
                 AudioNote(frequency=466, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # Bb (eighth)
-                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C (eighth)
+                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # C (quarter)
             ]
 
             note_vector = AudioNoteVector(notes=notes)
