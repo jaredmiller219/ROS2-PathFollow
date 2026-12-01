@@ -535,17 +535,18 @@ class RobotController(Node):
 
         try:
             # Melody: C, C, C, C, Ab, Bb, C, Bb, C
+            # 4th C, Ab, and Bb are quarter notes (longer duration)
             # Duration uses sec (int) and nanosec (uint32) for precision
             notes = [
-                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C
-                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C
-                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C
-                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C
-                AudioNote(frequency=415, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # Ab
-                AudioNote(frequency=466, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # Bb
-                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C
-                AudioNote(frequency=466, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # Bb
-                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # C (longer)
+                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C (eighth)
+                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C (eighth)
+                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C (eighth)
+                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # C (quarter)
+                AudioNote(frequency=415, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # Ab (quarter)
+                AudioNote(frequency=466, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # Bb (quarter)
+                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C (eighth)
+                AudioNote(frequency=466, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # Bb (eighth)
+                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # C (quarter)
             ]
 
             note_vector = AudioNoteVector(notes=notes)
