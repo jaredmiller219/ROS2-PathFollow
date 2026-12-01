@@ -19,9 +19,11 @@ except ImportError:
 
 try:
     from irobot_create_msgs.msg import AudioNoteVector, AudioNote
+    from builtin_interfaces.msg import Duration
 except ImportError:
     AudioNoteVector = None
     AudioNote = None
+    Duration = None
 
 """
 Each /scan message contains distances at different angles.
@@ -527,17 +529,17 @@ class RobotController(Node):
 
     def _play_goal_sound(self) -> None:
         """Play a success sound on the robot when the destination is reached."""
-        if self.audio_publisher is None or AudioNote is None:
+        if self.audio_publisher is None or AudioNote is None or Duration is None:
             print("Goal reached! (Robot audio not available)")
             return
 
         try:
             # Create a simple success melody (ascending notes)
             notes = [
-                AudioNote(frequency=523, max_runtime=0.2),  # C5
-                AudioNote(frequency=659, max_runtime=0.2),  # E5
-                AudioNote(frequency=784, max_runtime=0.2),  # G5
-                AudioNote(frequency=1047, max_runtime=0.4),  # C6
+                AudioNote(frequency=523, max_runtime=Duration(sec=0.2)),  # C5
+                AudioNote(frequency=659, max_runtime=Duration(sec=0.2)),  # E5
+                AudioNote(frequency=784, max_runtime=Duration(sec=0.2)),  # G5
+                AudioNote(frequency=1047, max_runtime=Duration(sec=0.4)),  # C6
             ]
 
             note_vector = AudioNoteVector(notes=notes)
