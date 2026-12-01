@@ -21,8 +21,19 @@ def ask_for_goal_distance() -> float:
         print("Distance must be finite and non-negative.")
 
 
+def ask_for_victory_melody() -> str:
+    """Prompt for the victory melody choice."""
+    while True:
+        melody = input("Victory melody (ff for Final Fantasy, or custom): ").strip().lower()
+        if melody in ("ff", "custom"):
+            return melody
+        print("Enter 'ff' for Final Fantasy or 'custom' for the custom melody.")
+
+
 def main(args=None) -> None:
-    RobotController.run(ask_for_goal_distance(), args=args)
+    goal_distance = ask_for_goal_distance()
+    victory_melody = ask_for_victory_melody()
+    RobotController.run(goal_distance, victory_melody=victory_melody, args=args)
 
 
 if __name__ == '__main__':
