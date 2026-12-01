@@ -17,6 +17,12 @@ try:
 except ImportError:
     HazardDetectionVector = None
 
+try:
+    from irobot_create_msgs.msg import AudioNoteVector, AudioNote
+except ImportError:
+    AudioNoteVector = None
+    AudioNote = None
+
 """
 Each /scan message contains distances at different angles.
 The controller passes the scan directly to ObstacleAvoidance,
@@ -63,10 +69,10 @@ class RobotController(Node):
 
     # Bump recovery maneuver: turn right, drive out, turn back, drive forward.
     BUMP_TURN_ANGLE = math.pi / 2
-    BUMP_ESCAPE_DISTANCE = 0.10
-    BUMP_ADVANCE_DISTANCE = 0.20
-    BUMP_LINEAR_SPEED = 0.15
-    BUMP_ANGULAR_SPEED = 0.4
+    BUMP_ESCAPE_DISTANCE = 0.2
+    BUMP_ADVANCE_DISTANCE = 0.3
+    BUMP_LINEAR_SPEED = 0.2
+    BUMP_ANGULAR_SPEED = 0.7
     BUMP_ANGLE_TOLERANCE = 0.08
     BUMP_PHASE_TIMEOUT_SECONDS = 5.0
 
@@ -119,6 +125,10 @@ class RobotController(Node):
 
         self.command_publisher = self.create_publisher(Twist, "/cmd_vel", 10)
         self._last_cmd_vel_subscriber_count: int | None = None
+        if AudioNoteVector is not None:
+            self.audio_publisher = self.create_publisher(AudioNoteVector, "/cmd_audio", 10)
+        else:
+            self.audio_publisher = None
         self.scan_subscription = self.create_subscription(
             LaserScan,
             "/scan",
@@ -215,6 +225,7 @@ class RobotController(Node):
             self.navigation_state = "GOAL_REACHED"
             self.publish_stop()
             self.get_logger().info("Destination reached.")
+            self._play_goal_sound()
             return
 
         avoidance = self.obstacle_avoidance
@@ -513,6 +524,27 @@ class RobotController(Node):
     def publish_stop(self) -> None:
         """Publish a zero-velocity command."""
         self.command_publisher.publish(Twist())
+
+    def _play_goal_sound(self) -> None:
+        """Play a success sound on the robot when the destination is reached."""
+        if self.audio_publisher is None or AudioNote is None:
+            print("Goal reached! (Robot audio not available)")
+            return
+
+        try:
+            # Create a simple success melody (ascending notes)
+            notes = [
+                AudioNote(frequency=523, max_runtime=0.2),  # C5
+                AudioNote(frequency=659, max_runtime=0.2),  # E5
+                AudioNote(frequency=784, max_runtime=0.2),  # G5
+                AudioNote(frequency=1047, max_runtime=0.4),  # C6
+            ]
+
+            note_vector = AudioNoteVector(notes=notes)
+            self.audio_publisher.publish(note_vector)
+            print("Goal reached! Playing success sound on robot.")
+        except Exception as e:
+            print(f"Goal reached! (Could not play robot sound: {e})")
 
     def shutdown_controller(self) -> None:
         """Stop the robot and destroy all controller-owned nodes."""
