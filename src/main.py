@@ -24,10 +24,12 @@ def ask_for_goal_distance() -> float:
 def ask_for_victory_melody() -> str:
     """Prompt for the victory melody choice."""
     while True:
-        melody = input("Victory melody (ff for Final Fantasy, or custom): ").strip().lower()
-        if melody in ("ff", "custom"):
+        melody = input("Victory melody (ff for Final Fantasy, or default): ").strip().lower()
+        if melody == "":
+            return "default"
+        if melody in ("ff", "default"):
             return melody
-        print("Enter 'ff' for Final Fantasy or 'custom' for the custom melody.")
+        print("Enter 'ff' for Final Fantasy or 'default' for the default melody (or press Enter for default).")
 
 
 def main(args=None) -> None:

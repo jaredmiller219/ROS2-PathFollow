@@ -79,7 +79,7 @@ class RobotController(Node):
     BUMP_PHASE_TIMEOUT_SECONDS = 5.0
 
     @classmethod
-    def run(cls, goal_distance: float, victory_melody: str = "custom", args=None) -> None:
+    def run(cls, goal_distance: float, victory_melody: str = "default", args=None) -> None:
         """Initialize ROS, run navigation, and clean up."""
         rclpy.init(args=args)
         controller = None
@@ -103,7 +103,7 @@ class RobotController(Node):
             if rclpy.ok():
                 rclpy.shutdown()
 
-    def __init__(self, goal_distance: float, victory_melody: str = "custom"):
+    def __init__(self, goal_distance: float, victory_melody: str = "default"):
         if (
             not isinstance(goal_distance, (int, float))
             or not math.isfinite(goal_distance)
@@ -552,20 +552,14 @@ class RobotController(Node):
                 ]
                 print("Goal reached! Playing Final Fantasy victory fanfare on robot.")
             else:
-                # Custom melody: C, C, C, C, Ab, Bb, C, Bb, C
-                # 4th C, Ab, and Bb are quarter notes; last 3 are dotted eighth, eighth, quarter
+                # Default melody: simple ascending notes (C5, E5, G5, C6)
                 notes = [
-                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C (eighth)
-                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C (eighth)
-                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C (eighth)
-                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # C (quarter)
-                    AudioNote(frequency=415, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # Ab (quarter)
-                    AudioNote(frequency=466, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # Bb (quarter)
-                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=225_000_000)),  # C (dotted eighth)
-                    AudioNote(frequency=466, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # Bb (eighth)
-                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # C (quarter)
+                    AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=200_000_000)),  # C5
+                    AudioNote(frequency=659, max_runtime=Duration(sec=0, nanosec=200_000_000)),  # E5
+                    AudioNote(frequency=784, max_runtime=Duration(sec=0, nanosec=200_000_000)),  # G5
+                    AudioNote(frequency=1047, max_runtime=Duration(sec=0, nanosec=400_000_000)),  # C6
                 ]
-                print("Goal reached! Playing custom victory melody on robot.")
+                print("Goal reached! Playing default victory melody on robot.")
 
             note_vector = AudioNoteVector(notes=notes)
             self.audio_publisher.publish(note_vector)
