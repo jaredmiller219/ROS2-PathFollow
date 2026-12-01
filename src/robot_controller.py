@@ -528,24 +528,31 @@ class RobotController(Node):
         self.command_publisher.publish(Twist())
 
     def _play_goal_sound(self) -> None:
-        """Play a success sound on the robot when the destination is reached."""
+        """Play the Final Fantasy victory fanfare when the destination is reached."""
         if self.audio_publisher is None or AudioNote is None or Duration is None:
             print("Goal reached! (Robot audio not available)")
             return
 
         try:
-            # Create a simple success melody (ascending notes)
+            # Final Fantasy victory fanfare - first 10 notes (ascending scale then descend)
+            # G4, A4, B4, C5, D5, E5, F#5, G5, F#5, E5
             # Duration uses sec (int) and nanosec (uint32) for precision
             notes = [
-                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=200_000_000)),  # C5 (0.2s)
-                AudioNote(frequency=659, max_runtime=Duration(sec=0, nanosec=200_000_000)),  # E5 (0.2s)
-                AudioNote(frequency=784, max_runtime=Duration(sec=0, nanosec=200_000_000)),  # G5 (0.2s)
-                AudioNote(frequency=1047, max_runtime=Duration(sec=0, nanosec=400_000_000)),  # C6 (0.4s)
+                AudioNote(frequency=392, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # G4
+                AudioNote(frequency=440, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # A4
+                AudioNote(frequency=494, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # B4
+                AudioNote(frequency=523, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # C5
+                AudioNote(frequency=587, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # D5
+                AudioNote(frequency=659, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # E5
+                AudioNote(frequency=740, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # F#5
+                AudioNote(frequency=784, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # G5 (longer)
+                AudioNote(frequency=740, max_runtime=Duration(sec=0, nanosec=150_000_000)),  # F#5
+                AudioNote(frequency=659, max_runtime=Duration(sec=0, nanosec=300_000_000)),  # E5 (longer)
             ]
 
             note_vector = AudioNoteVector(notes=notes)
             self.audio_publisher.publish(note_vector)
-            print("Goal reached! Playing success sound on robot.")
+            print("Goal reached! Playing Final Fantasy victory fanfare on robot.")
         except Exception as e:
             print(f"Goal reached! (Could not play robot sound: {e})")
 
